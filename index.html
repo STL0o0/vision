@@ -77,14 +77,14 @@ code{font:400 .82rem/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;
       <svg viewBox="0 0 80 80" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 40Q40 4 76 40Q40 76 4 40ZM13 40Q40 15.5 67 40Q40 64.5 13 40Z"/><path fill="currentColor" d="M26.57 38.6A13.5 13.5 0 1 1 53.43 38.6Z"/><path fill="currentColor" fill-opacity=".55" d="M26.72 42.4L53.28 42.4A13.5 13.5 0 0 1 26.72 42.4Z"/></svg>
       Vision
     </div>
-    <a href="https://github.com/saifothelegend/vision-launcher">Source code</a>
+    <a href="https://github.com/STL0o0/vision-launcher">Source code</a>
   </div>
   <div id="hint"><i></i>Move the sun</div>
   <div class="say"><div class="wrap">
     <h1>See Minecraft in a new light</h1>
     <p>Vision is a launcher and a game client in one, written in Rust. It comes with 48 mods, and you turn on only the ones you want.</p>
     <div class="get">
-      <a class="button" href="https://github.com/saifothelegend/vision-launcher/releases/latest/download/Vision-Setup.exe">
+      <a class="button" href="https://github.com/STL0o0/vision-launcher/releases/latest/download/Vision-Setup.exe">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M10 3v9M6 9l4 4 4-4M3 17h14"/></svg>
         Download for Windows</a>
       <span class="about" data-release>Free. Windows 10 or 11, 64-bit.</span>
@@ -116,16 +116,16 @@ code{font:400 .82rem/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;
   <div class="know">
     <div><h3>What you need</h3><p>Windows 10 or 11 (64-bit), a processor from about 2013 or newer, and a Microsoft account that owns Minecraft: Java Edition.</p></div>
     <div><h3>Windows may warn you</h3><p>The installer isn't signed yet, because a certificate costs money every year. Windows then shows "Windows protected your PC". If you got the file from here, choose More info, then Run anyway.</p></div>
-    <div><h3>Check the file yourself</h3><p data-check>Every release on <a href="https://github.com/saifothelegend/vision-launcher/releases">GitHub</a> lists the checksum of its files.</p></div>
+    <div><h3>Check the file yourself</h3><p data-check>Every release on <a href="https://github.com/STL0o0/vision-launcher/releases">GitHub</a> lists the checksum of its files.</p></div>
     <div><h3>What it runs on</h3><p>The game part is built on the open-source Horizon engine and runs Minecraft 26.4.1. Many mods are ports of Polyfrost's. Vision is free software under the GPL-3.0.</p></div>
   </div>
-  <a class="button last" href="https://github.com/saifothelegend/vision-launcher/releases/latest/download/Vision-Setup.exe">Download for Windows</a>
+  <a class="button last" href="https://github.com/STL0o0/vision-launcher/releases/latest/download/Vision-Setup.exe">Download for Windows</a>
 </div></section>
 </main>
 
 <footer class="foot"><div class="wrap">
   <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
-  <p>Not made or endorsed by Polyfrost or the Horizon Team. <a href="https://github.com/saifothelegend/vision-launcher/blob/main/ATTRIBUTION.md">Credits and licences</a></p>
+  <p>Not made or endorsed by Polyfrost or the Horizon Team. <a href="https://github.com/STL0o0/vision-launcher/blob/main/ATTRIBUTION.md">Credits and licences</a></p>
 </div></footer>
 
 <script src="world.js"></script>
@@ -142,13 +142,13 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 } else document.getElementById('lids').remove();
 
 // Version, size and checksum of the newest release, straight from GitHub
-fetch('https://api.github.com/repos/saifothelegend/vision-launcher/releases/latest').then(r => r.status === 404 ? {} : r.ok ? r.json() : null).then(release => {
+fetch('https://api.github.com/repositories/1516826832/releases/latest').then(r => r.status === 404 ? {} : r.ok ? r.json() : null).then(release => {
   if (!release) return;
   const file = (release.assets || []).find(a => a.name === 'Vision-Setup.exe');
   if (!file) {
     // Nothing public to download yet
     for (const button of document.querySelectorAll('.button')) { button.removeAttribute('href'); button.classList.add('soon'); button.textContent = 'Download coming soon'; }
-    for (const link of document.querySelectorAll('a[href*="github.com/saifothelegend"]')) link.removeAttribute('href');
+    for (const link of document.querySelectorAll('a[href*="github.com/STL0o0"]')) link.removeAttribute('href');
     document.querySelector('.top a').hidden = true;
     return;
   }
